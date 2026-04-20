@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { useState } from "react";
 
 export default function Home() {
@@ -8,12 +8,11 @@ export default function Home() {
   return (
     <main>
 
-      {/* HERO (UPDATED ONLY THIS PART) */}
+      {/* HERO */}
       <section id="home" className="firstSection">
         <div className="leftSection">
 
           <h1 className="heroTitle">Hi, I'm</h1>
-
           <h1 className="name typing">Vikash Kumar Dhawan</h1>
 
           <h2 className="role">
@@ -30,7 +29,12 @@ export default function Home() {
               Download Resume
             </a>
 
-            <a href="https://github.com/vikashdhawan" target="_blank" className="btn">
+            <a
+              href="https://github.com/vikashdhawan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+            >
               GitHub
             </a>
           </div>
@@ -56,60 +60,68 @@ export default function Home() {
         <div className="commonCard">
           Class XII – Police Modern School (2022)
           <br />Percentage: 72.5%
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section className="whatSection">
+        <h1>Experience</h1>
+
+        <div className="commonCard">
+
+          <div className="expHeader">
+            <h2>Student Partner (ISP) – Internshala</h2>
+            <span>Aug 2024</span>
           </div>
-         </section>
 
-          <section className="whatSection">
-       <h1>Experience</h1>
+          <p className="expRole">Campus Ambassador Role</p>
 
-       <div className="commonCard">
+          <ul className="expList">
+            <li>Promoted internships and online training programs across campus</li>
+            <li>Guided students in identifying relevant internships and courses</li>
+            <li>Developed communication, leadership, and outreach skills</li>
+            <li>Managed social media branding and digital campaigns</li>
+          </ul>
 
-       <div className="expHeader">
-       <h2>Student Partner (ISP) – Internshala</h2>
-       <span>Aug 2024</span>
-       </div>
+        </div>
+      </section>
 
-       <p className="expRole">Campus Ambassador Role</p>
+      {/* SKILLS */}
+      <section className="whatSection">
+        <h1>Technical Skills</h1>
 
-      <ul className="expList">
-        <li>Promoted internships and online training programs across campus</li>
-        <li>Guided students in identifying relevant internships and courses</li>
-       <li>Developed communication, leadership, and outreach skills</li>
-       <li>Managed social media branding and digital campaigns</li>
-      </ul>
+        <div className="commonCard">
+          <ul className="skillsListNew">
+            <li><strong>Programming Languages:</strong> Python, Java, C++, C</li>
+            <li><strong>Core Concepts:</strong> OOP, DBMS, Operating Systems, Computer Networks</li>
+            <li><strong>Web Development:</strong> HTML, CSS, JavaScript, React.js, Node.js</li>
+            <li><strong>Databases:</strong> MySQL, Firebase, MongoDB</li>
+            <li><strong>Tools:</strong> Git, GitHub, VS Code, Jupyter Notebook</li>
+          </ul>
+        </div>
+      </section>
 
-     </div>
-    </section>
-
-      <div className="commonCard">
-        <h2>Technical Skills</h2>
-
-        <ul className="skillsListNew">
-         <li><strong>Programming Languages:</strong> Python, Java, C++, C</li>
-         <li><strong>Core Concepts:</strong> OOP, DBMS, Operating Systems, Computer Networks</li>
-         <li><strong>Web Development:</strong> HTML, CSS, JavaScript, React.js, Node.js</li>
-         <li><strong>Databases:</strong> MySQL (SQL), Firebase, MongoDB (NoSQL)</li>
-         <li><strong>Tools:</strong> Git, GitHub, VS Code, Jupyter Notebook</li>
-        </ul>
-      </div>
-
-      {/* PROJECTS */}
-      <section id="projects" className="projectsSection">
+      {/* ✅ PROJECTS (FIXED PROPERLY) */}
+      <section className="projectsSection" id="projects">
         <h1>Projects</h1>
 
-        <div className="projectCard" onClick={() => setSelectedProject("gentwin")}>
-          <h2>GenTwin – AI Cybersecurity System</h2>
-          <p>Click to view details</p>
-        </div>
+        <div className="projectsContainer">
 
-        <div className="projectCard" onClick={() => setSelectedProject("movie")}>
-          <h2>Movie Recommendation System</h2>
-          <p>Click to view details</p>
-        </div>
+          <Link href="/projects/gentwin" className="projectCard">
+            <h2>GenTwin – AI Cybersecurity System</h2>
+            <p>View Details →</p>
+          </Link>
 
-        <div className="projectCard" onClick={() => setSelectedProject("health")}>
-          <h2>CareSync – Hospital Management</h2>
-          <p>Click to view details</p>
+          <Link href="/projects/movie" className="projectCard">
+            <h2>Movie Recommendation System</h2>
+            <p>View Details →</p>
+          </Link>
+
+          <Link href="/projects/caresync" className="projectCard">
+            <h2>CareSync – Hospital Management</h2>
+            <p>View Details →</p>
+          </Link>
+
         </div>
       </section>
 

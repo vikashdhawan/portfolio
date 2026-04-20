@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section className="whatSection">
+    <section className="whatSection aboutSection">
       <h1>About Me</h1>
 
       <div className="commonCard">
@@ -48,6 +48,7 @@ export default function About() {
       <div className="commonCard">
         <h2>💼 Experience</h2>
         <p><strong>Student Partner – Internshala (Aug 2024)</strong></p>
+
         <ul className="expList">
           <li>Promoted internships and training programs across campus</li>
           <li>Guided students in choosing relevant opportunities</li>
